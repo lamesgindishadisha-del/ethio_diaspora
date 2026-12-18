@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethio Diaspora — Trusted Surprises & Errands in Ethiopia</title>
+  <style>
+    :root {
+      --forest: #0f3d2e;
+      --forest-dark: #09261d;
+      --gold: #c99a2e;
+      --gold-light: #e5be63;
+      --cream: #f7f5ef;
+      --card: #ffffff;
+      --ink: #17201c;
+      --muted: #56635c;
+      --border: #dfe4df;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--forest-dark);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(201, 154, 46, 0.35);
+    }
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand span { color: var(--gold-light); }
+    .nav-actions { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+    .nav a, .btn-toggle {
+      color: #e9efec;
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 0.42rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      cursor: pointer;
+    }
+    .btn-toggle.active {
+      background: var(--gold);
+      color: var(--forest-dark);
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .toggle-group {
+      display: inline-flex;
+      gap: 0.25rem;
+      padding-left: 0.25rem;
+      border-left: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--forest-dark), var(--forest));
+      color: #fff;
+      padding: 3.5rem 1.25rem;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .pill {
+      display: inline-block;
+      background: rgba(201, 154, 46, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.9rem); line-height: 1.22; margin-bottom: 0.9rem; max-width: 22ch; }
+    .hero p { max-width: 62ch; color: #dce7e1; margin-bottom: 1.4rem; }
+    .cta {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--forest-dark);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+    }
+
+    section { max-width: 1120px; margin: 0 auto; padding: 2.75rem 1.25rem; }
+    h2 { font-size: 1.55rem; color: var(--forest-dark); margin-bottom: 0.4rem; }
+    .sub { color: var(--muted); margin-bottom: 1.5rem; }
+
+    .filters { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .filter-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .price { font-size: 1.35rem; font-weight: 800; color: var(--forest); }
+    .card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.92rem; }
+    .select-btn {
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 0.9rem;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .steps-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .step-tab {
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .step-tab.active {
+      background: var(--gold);
+      color: var(--forest-dark);
+      border-color: var(--gold);
+    }
+    .step-detail {
+      background: #fff;
+      border-left: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 1.15rem 1.25rem;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    label { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    textarea { min-height: 110px; }
+    .full { grid-column: 1 / -1; }
+    .submit-btn {
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.25rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .feedback { margin-top: 0.75rem; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">Ethio <span>Diaspora</span></a>
+      <div class="nav-actions">
+        <a href="#packages" id="nav-packages">Packages</a>
+        <a href="#trust" id="nav-trust">Trust Workflow</a>
+        <a href="#request" id="nav-request">Book Now</a>
+        <div class="toggle-group">
+          <button type="button" class="btn-toggle active" id="btn-usd">USD</button>
+          <button type="button" class="btn-toggle" id="btn-etb">ETB</button>
+        </div>
+        <div class="toggle-group">
+          <button type="button" class="btn-toggle active" id="btn-en">EN</button>
+          <button type="button" class="btn-toggle" id="btn-am">አማ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-inner">
+        <div class="pill" id="hero-pill">50/50 Milestone Split • Receipts • Unedited Video Proof</div>
+        <h1 id="hero-title">Surprises for loved ones & trusted jobs finished in Ethiopia.</h1>
+        <p id="hero-desc">
+          Built for the Ethiopian diaspora: send verified family or fiancé surprises in Addis Ababa and
+          get on-the-ground errands, property checks, or paperwork completed with transparent package pricing.
+        </p>
+        <a class="cta" href="#packages" id="hero-cta">Choose a Package</a>
+      </div>
+    </div>
+
+    <section id="packages">
+      <h2 id="pkg-heading">Packages</h2>
+      <p class="sub" id="pkg-sub">Select a package to pre-fill your request form below.</p>
+      <div class="filters">
+        <button type="button" class="filter-btn active" data-filter="all" id="flt-all">All Packages</button>
+        <button type="button" class="filter-btn" data-filter="surprise" id="flt-surprise">Surprises & Gifting</button>
+        <button type="button" class="filter-btn" data-filter="errand" id="flt-errand">Trusted Jobs & Errands</button>
+      </div>
+      <div class="grid" id="package-grid"></div>
+    </section>
+
+    <section id="trust">
+      <h2 id="trust-heading">4-Step Trust & Proof Workflow</h2>
+      <p class="sub" id="trust-sub">Click each stage to see how we protect diaspora clients from abroad.</p>
+      <div class="steps-bar" id="steps-bar"></div>
+      <div class="step-detail" id="step-detail"></div>
+    </section>
+
+    <section id="request">
+      <h2 id="req-heading">Submit a Package Request</h2>
+      <p class="sub" id="req-sub">Saved directly to your Django database and viewable by administrators.</p>
+      <form id="inquiry-form">
+        {% csrf_token %}
+        <label>
+          <span id="lbl-name">Full Name *</span>
+          <input type="text" name="full_name" required placeholder="Selamawit Bekele" />
+        </label>
+        <label>
+          <span id="lbl-phone">WhatsApp / Phone *</span>
+          <input type="text" name="whatsapp_phone" required placeholder="+1 202 555 0148" />
+        </label>
+        <label>
+          <span id="lbl-email">Email</span>
+          <input type="email" name="email" placeholder="selam@example.com" />
+        </label>
+        <label>
+          <span id="lbl-country">Country (Diaspora)</span>
+          <input type="text" name="country" placeholder="United States" />
+        </label>
+        <label>
+          <span id="lbl-pillar">Category</span>
+          <select name="pillar" id="pillar-select">
+            <option value="surprise" id="opt-surprise">Surprise & Gifting</option>
+            <option value="errand" id="opt-errand">Trusted Job & Errand</option>
+          </select>
+        </label>
+        <label>
+          <span id="lbl-package">Package</span>
+          <input type="text" name="package_name" id="package-input" value="Fiancé Signature Surprise" />
+        </label>
+        <label>
+          <span id="lbl-location">Location in Ethiopia</span>
+          <input type="text" name="target_location" value="Bole, Addis Ababa" />
+        </label>
+        <label class="full">
+          <span id="lbl-details">Details & Instructions</span>
+          <textarea name="details" id="details-input" placeholder="Recipient/site details, preferred date, and any special requests..."></textarea>
+        </label>
+        <div class="full">
+          <button type="submit" class="submit-btn" id="btn-submit">Send Request to Database</button>
+          <div class="feedback" id="form-feedback"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const RATE_ETB = 125;
+    let currency = "USD";
+    let lang = "en";
+    let currentStep = 0;
+
+    const I18N = {
+      en: {
+        navPackages: "Packages",
+        navTrust: "Trust Workflow",
+        navRequest: "Book Now",
+        heroPill: "50/50 Milestone Split • Receipts • Unedited Video Proof",
+        heroTitle: "Surprises for loved ones & trusted jobs finished in Ethiopia.",
+        heroDesc: "Built for the Ethiopian diaspora: send verified family or fiancé surprises in Addis Ababa and get on-the-ground errands, property checks, or paperwork completed with transparent package pricing.",
+        heroCta: "Choose a Package",
+        pkgHeading: "Packages",
+        pkgSub: "Select a package to pre-fill your request form below.",
+        fltAll: "All Packages",
+        fltSurprise: "Surprises & Gifting",
+        fltErrand: "Trusted Jobs & Errands",
+        catSurprise: "Surprise & Gifting",
+        catErrand: "Trusted Job & Errand",
+        selectBtn: "Select Package",
+        trustHeading: "4-Step Trust & Proof Workflow",
+        trustSub: "Click each stage to see how we protect diaspora clients from abroad.",
+        reqHeading: "Submit a Package Request",
+        reqSub: "Saved directly to your Django database for administrator review.",
+        lblName: "Full Name *",
+        lblPhone: "WhatsApp / Phone *",
+        lblEmail: "Email",
+        lblCountry: "Country (Diaspora)",
+        lblPillar: "Category",
+        lblPackage: "Package",
+        lblLocation: "Location in Ethiopia",
+        lblDetails: "Details & Instructions",
+        detailsPlaceholder: "Recipient/site details, preferred date, and any special requests...",
+        btnSubmit: "Send Request to Database",
+        savedPrefix: "Saved! Order #",
+        errorMsg: "Could not submit request."
+      },
+      am: {
+        navPackages: "ፓኬጆች",
+        navTrust: "የእምነት ሂደት",
+        navRequest: "አሁን ይዘዙ",
+        heroPill: "50/50 ክፍያ • ኦሪጅናል ደረሰኝ • ያልተቆረጠ ቪዲዮ ማረጋገጫ",
+        heroTitle: "ለሚወዷቸው ሰዎች ሰርፕራይዝ እና በኢትዮጵያ የታመኑ ስራዎችን ማጠናቀቅ።",
+        heroDesc: "ለኢትዮጵያ ዲያስፖራ የተዘጋጀ፡ ለቤተሰብ ወይም ለእጮኛ ሰርፕራይዝ ይላኩ እንዲሁም የንብረት ፍተሻ፣ የሰነድ ጉዳይ እና ሌሎች ስራዎችን በግልጽ ፓኬጅ ዋጋ በታማኝነት እናጠናቅቃለን።",
+        heroCta: "ፓኬጅ ይምረጡ",
+        pkgHeading: "ፓኬጆች",
+        pkgSub: "ከታች ያለውን ቅጽ በራስ-ሰር ለመሙላት ፓኬጅ ይምረጡ።",
+        fltAll: "ሁሉም ፓኬጆች",
+        fltSurprise: "ሰርፕራይዝ እና ስጦታ",
+        fltErrand: "የታመኑ ስራዎች እና ጉዳዮች",
+        catSurprise: "ሰርፕራይዝ እና ስጦታ",
+        catErrand: "የታመኑ ስራዎች እና ጉዳዮች",
+        selectBtn: "ፓኬጁን ምረጥ",
+        trustHeading: "ባለ 4-ደረጃ የእምነት እና የማረጋገጫ ሂደት",
+        trustSub: "ከውጭ ሆነው በሙሉ እምነት እንዲከፍሉ የምንጠቀመውን ሂደት ለማየት እያንዳንዱን ደረጃ ይጫኑ።",
+        reqHeading: "የፓኬጅ ጥያቄ ይላኩ",
+        reqSub: "ጥያቄዎ በቀጥታ ወደ ዳታቤዝ ይቀመጥና ለአስተዳዳሪ ይታያል።",
+        lblName: "ሙሉ ስም *",
+        lblPhone: "ዋትስአፕ / ስልክ *",
+        lblEmail: "ኢሜይል",
+        lblCountry: "የሚኖሩበት ሀገር",
+        lblPillar: "ምድብ",
+        lblPackage: "ፓኬጅ",
+        lblLocation: "ኢትዮጵያ ውስጥ ያለው ቦታ",
+        lblDetails: "ዝርዝር መረጃ እና መመሪያ",
+        detailsPlaceholder: "የተቀባይ ወይም የቦታ መረጃ፣ የሚፈልጉት ቀን እና ልዩ ጥያቄዎች...",
+        btnSubmit: "ጥያቄውን ላክ",
+        savedPrefix: "ተቀምጧል! ትዕዛዝ #",
+        errorMsg: "ጥያቄውን መላክ አልተቻለም።"
+      }
+    };
+
+    const PACKAGES = [
+      {
+        pillar: "surprise",
+        name: "Family Warmth Box",
+        name_am: "የቤተሰብ ፍቅር ፓኬጅ",
+        usd: 85,
+        items: ["Fresh flowers & handwritten card", "Pre-wrap 15s video approval", "Delivery photo & receipt ledger"],
+        items_am: ["ትኩስ አበባ እና የእጅ ጽሁፍ ካርድ", "ከመጠቅለሉ በፊት የ15 ሰከንድ ቪዲዮ ማረጋገጫ", "የርክክብ ፎቶ እና ኦሪጅናል ደረሰኝ"]
+      },
+      {
+        pillar: "surprise",
+        name: "Fiancé Signature Surprise",
+        name_am: "ለእጮኛ ልዩ ሰርፕራይዝ",
+        usd: 190,
+        items: ["Cake, bouquet & curated gift setup", "Live WhatsApp check-in before delivery", "Delivery reaction & close-up proof"],
+        items_am: ["ኬክ፣ አበባ እና የተመረጠ ስጦታ", "ከመድረሱ በፊት በዋትስአፕ ቀጥታ ማረጋገጫ", "የተቀባይ ደስታ እና ቅርብ ቪዲዮ ማረጋገጫ"]
+      },
+      {
+        pillar: "errand",
+        name: "Property & Site Walkthrough",
+        name_am: "የቤት እና ግንባታ ቦታ ፍተሻ",
+        usd: 120,
+        items: ["Continuous uncut video walkthrough", "Timestamped gate/progress check", "Private Google Drive archive"],
+        items_am: ["ያልተቆረጠ ሙሉ የቦታ ቪዲዮ", "ቀንና ሰዓት ያለው የስራ ሂደት ማረጋገጫ", "የግል Google Drive አርካይቭ"]
+      },
+      {
+        pillar: "errand",
+        name: "Document & Vendor Concierge",
+        name_am: "የሰነድ እና የንግድ ጉዳይ ማስፈጸም",
+        usd: 150,
+        items: ["Office/vendor run & fee verification", "Original receipts & CBE/Telebirr proof", "Written pre-approval for extra costs"],
+        items_am: ["የቢሮ/አቅራቢ ጉዳይ እና ክፍያ ማረጋገጫ", "ኦሪጅናል ደረሰኝ እና CBE/Telebirr ማረጋገጫ", "ለተጨማሪ ወጪ በቅድሚያ የጽሁፍ ፍቃድ"]
+      }
+    ];
+
+    const STEPS = [
+      {
+        title: "1. Intake Confirmed",
+        body: "Written scope card, ID/video check option, and 50% deposit to lock sourcing.",
+        title_am: "1. ጥያቄው ተረጋግጧል",
+        body_am: "የስራ ዝርዝር፣ የማንነት/ቪዲዮ ማረጋገጫ እና ስራውን ለመጀመር 50% ቅድመ ክፍያ።"
+      },
+      {
+        title: "2. Sourcing & Pre-Approval",
+        body: "10–15s unedited preview of the actual gift or site gate before spending extra.",
+        title_am: "2. ግዢ እና ቅድመ ማረጋገጫ",
+        body_am: "ተጨማሪ ወጪ ከመውጣቱ በፊት የስጦታውን ወይም የቦታውን የ10–15 ሰከንድ ቪዲዮ እንልካለን።"
+      },
+      {
+        title: "3. Video Proof Sent",
+        body: "Uncut walkthrough or delivery clip plus original receipts and transfer screenshots.",
+        title_am: "3. ቪዲዮ እና ደረሰኝ ተልኳል",
+        body_am: "ያልተቆረጠ ቪዲዮ፣ ኦሪጅናል ደረሰኞች እና የባንክ/ቴሌብር ማስረጋገጫዎች ይላካሉ።"
+      },
+      {
+        title: "4. Completed & Archived",
+        body: "Final reconciliation and private Google Drive vault link; remaining 50% settled.",
+        title_am: "4. ተጠናቆ ተቀምጧል",
+        body_am: "የመጨረሻ ሂሳብ እና የግል Google Drive ሊንክ ይሰጣል፤ ቀሪው 50% ክፍያ ይፈጸማል።"
+      }
+    ];
+
+    function fmt(usd) {
+      return currency === "USD" ? `$${usd}` : `ETB ${(usd * RATE_ETB).toLocaleString()}`;
+    }
+
+    function applyLanguage() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("nav-packages").textContent = t.navPackages;
+      document.getElementById("nav-trust").textContent = t.navTrust;
+      document.getElementById("nav-request").textContent = t.navRequest;
+      document.getElementById("hero-pill").textContent = t.heroPill;
+      document.getElementById("hero-title").textContent = t.heroTitle;
+      document.getElementById("hero-desc").textContent = t.heroDesc;
+      document.getElementById("hero-cta").textContent = t.heroCta;
+      document.getElementById("pkg-heading").textContent = t.pkgHeading;
+      document.getElementById("pkg-sub").textContent = t.pkgSub;
+      document.getElementById("flt-all").textContent = t.fltAll;
+      document.getElementById("flt-surprise").textContent = t.fltSurprise;
+      document.getElementById("flt-errand").textContent = t.fltErrand;
+      document.getElementById("trust-heading").textContent = t.trustHeading;
+      document.getElementById("trust-sub").textContent = t.trustSub;
+      document.getElementById("req-heading").textContent = t.reqHeading;
+      document.getElementById("req-sub").textContent = t.reqSub;
+      document.getElementById("lbl-name").textContent = t.lblName;
+      document.getElementById("lbl-phone").textContent = t.lblPhone;
+      document.getElementById("lbl-email").textContent = t.lblEmail;
+      document.getElementById("lbl-country").textContent = t.lblCountry;
+      document.getElementById("lbl-pillar").textContent = t.lblPillar;
+      document.getElementById("opt-surprise").textContent = t.catSurprise;
+      document.getElementById("opt-errand").textContent = t.catErrand;
+      document.getElementById("lbl-package").textContent = t.lblPackage;
+      document.getElementById("lbl-location").textContent = t.lblLocation;
+      document.getElementById("lbl-details").textContent = t.lblDetails;
+      document.getElementById("details-input").placeholder = t.detailsPlaceholder;
+      document.getElementById("btn-submit").textContent = t.btnSubmit;
+
+      renderPackages(document.querySelector(".filter-btn.active").dataset.filter);
+      renderSteps(currentStep);
+    }
+
+    function renderPackages(filter = "all") {
+      const t = I18N[lang];
+      const grid = document.getElementById("package-grid");
+      const list = filter === "all" ? PACKAGES : PACKAGES.filter(p => p.pillar === filter);
+      grid.innerHTML = list.map(p => {
+        const displayName = lang === "am" ? p.name_am : p.name;
+        const displayItems = lang === "am" ? p.items_am : p.items;
+        const cat = p.pillar === "surprise" ? t.catSurprise : t.catErrand;
+        return `
+          <article class="card">
+            <div>
+              <div style="font-size:0.78rem;text-transform:uppercase;color:var(--muted);font-weight:700;">${cat}</div>
+              <h3 style="margin:0.25rem 0;">${displayName}</h3>
+              <div class="price">${fmt(p.usd)}</div>
+            </div>
+            <ul>${displayItems.map(i => `<li>${i}</li>`).join("")}</ul>
+            <button type="button" class="select-btn" onclick="selectPkg('${p.name}', '${p.pillar}')">${t.selectBtn}</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function selectPkg(name, pillar) {
+      document.getElementById("package-input").value = name;
+      document.getElementById("pillar-select").value = pillar;
+      document.getElementById("request").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderSteps(activeIdx = 0) {
+      currentStep = activeIdx;
+      const bar = document.getElementById("steps-bar");
+      const detail = document.getElementById("step-detail");
+      bar.innerHTML = STEPS.map((s, i) => `
+        <button type="button" class="step-tab ${i === activeIdx ? "active" : ""}" onclick="renderSteps(${i})">
+          ${lang === "am" ? s.title_am : s.title}
+        </button>
+      `).join("");
+      const st = STEPS[activeIdx];
+      detail.innerHTML = `<strong>${lang === "am" ? st.title_am : st.title}:</strong> ${lang === "am" ? st.body_am : st.body}`;
+    }
+
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+      return match ? decodeURIComponent(match[2]) : "";
+    }
+
+    document.getElementById("btn-usd").addEventListener("click", () => {
+      currency = "USD";
+      document.getElementById("btn-usd").classList.add("active");
+      document.getElementById("btn-etb").classList.remove("active");
+      renderPackages(document.querySelector(".filter-btn.active").dataset.filter);
+    });
+
+    document.getElementById("btn-etb").addEventListener("click", () => {
+      currency = "ETB";
+      document.getElementById("btn-etb").classList.add("active");
+      document.getElementById("btn-usd").classList.remove("active");
+      renderPackages(document.querySelector(".filter-btn.active").dataset.filter);
+    });
+
+    document.getElementById("btn-en").addEventListener("click", () => {
+      lang = "en";
+      document.getElementById("btn-en").classList.add("active");
+      document.getElementById("btn-am").classList.remove("active");
+      applyLanguage();
+    });
+
+    document.getElementById("btn-am").addEventListener("click", () => {
+      lang = "am";
+      document.getElementById("btn-am").classList.add("active");
+      document.getElementById("btn-en").classList.remove("active");
+      applyLanguage();
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPackages(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("inquiry-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const feedback = document.getElementById("form-feedback");
+      const t = I18N[lang];
+      const csrfInput = form.querySelector('input[name="csrfmiddlewaretoken"]');
+      const payload = {
+        full_name: form.full_name.value,
+        whatsapp_phone: form.whatsapp_phone.value,
+        email: form.email.value,
+        country: form.country.value,
+        pillar: form.pillar.value,
+        package_name: form.package_name.value,
+        currency,
+        target_location: form.target_location.value,
+        details: form.details.value
+      };
+
+      const res = await fetch("/api/inquiries/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRFToken": getCookie("csrftoken") || (csrfInput ? csrfInput.value : "")
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        feedback.style.color = "var(--forest)";
+        feedback.textContent = `${t.savedPrefix}${data.id} — ${data.message}`;
+        form.reset();
+        document.getElementById("package-input").value = "Fiancé Signature Surprise";
+      } else {
+        feedback.style.color = "#9b1c1c";
+        feedback.textContent = data.error || t.errorMsg;
+      }
+    });
+
+    applyLanguage();
+  </script>
+</body>
+</html>
