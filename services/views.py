@@ -1,6 +1,5 @@
 import json
-import traceback
-from django.http import HttpResponse, JsonResponse
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_POST
 from .models import ConciergeRequest
@@ -12,18 +11,6 @@ def _clean_str(value, default=''):
 
 def home(request):
     return render(request, 'services/index.html')
-
-
-def canary(request):
-    """Temporary diagnostic route (no DB query) to expose the exact render traceback."""
-    try:
-        return render(request, 'services/index.html')
-    except Exception:
-        return HttpResponse(
-            f'<pre>{traceback.format_exc()}</pre>',
-            status=500,
-            content_type='text/html; charset=utf-8',
-        )
 
 
 @require_POST
